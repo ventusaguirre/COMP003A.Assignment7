@@ -4,9 +4,9 @@
     {
         static void Main(string[] args)
         {
-            double[] expenses = { 7.99, 9.99, 13.79, 140.81, 260.00 };
+            double[] expenses = { 7.99, 9.99, 13.79, 140.45, 260.81 };
 
-            Console.Write("***Daily Expense Tracker***\n\n1. Display Expenses\n2. Show Total\n3. Show Average\n4. Exit\n\nEnter choice: ");
+            Console.Write("***Daily Expense Tracker***\n\n1. Display Expenses\n2. Show Total\n3. Show Average\n4. Exit\nEnter choice: ");
 
             try
             {
@@ -14,32 +14,33 @@
 
                 if (choice >= 1 && choice <= 3)
                 {
+                    Console.WriteLine("\nExpenses: ");
+
                     switch (choice)
                     {
                         case 1:
                             for (int i = 0; i < expenses.Length; i++)
                             {
-                                Console.WriteLine(expenses[i]);
+                                Console.WriteLine("$" + expenses[i]);
                             }
-                                break;
+                            break;
 
                         case 2:
-                            Console.WriteLine(
-                                break;
+                            
+                            Console.WriteLine("");
+                            break;
 
-                        case 3: 
-                            Console.WriteLine(
-                                break;
-
-                        case 4:
-                            Environment.Exit(0);
+                        case 3:
+                            
+                            Console.WriteLine("");
                             break;
                     }
-                        
+
                 }
-                else
+                else if (choice == 4)
                 {
-                    Console.WriteLine("Invalid choice.");
+                    Console.WriteLine("\nGoodbye!");
+                    Environment.Exit(0);
                 }
             }
             catch (FormatException)
