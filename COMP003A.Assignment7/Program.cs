@@ -4,7 +4,7 @@
     {
         static void Main(string[] args)
         {
-            double[] expenses = { 7.99, 9.99, 13.79, 140.45, 260.81 };
+            double[] expenses = { 7.98, 9.99, 13.79, 140.45, 260.81 };
 
             Console.Write("***Daily Expense Tracker***\n\n1. Display Expenses\n2. Show Total\n3. Show Average\n4. Exit\nEnter choice: ");
 
@@ -14,25 +14,24 @@
 
                 if (choice >= 1 && choice <= 3)
                 {
-                    Console.WriteLine("\nExpenses: ");
-
                     switch (choice)
                     {
                         case 1:
+                            Console.WriteLine("\nExpenses: ");
+
                             for (int i = 0; i < expenses.Length; i++)
                             {
-                                Console.WriteLine("$" + expenses[i]);
+                                Console.WriteLine($"${expenses[i]}");
                             }
                             break;
 
                         case 2:
-                            
-                            Console.WriteLine("");
+                            Console.WriteLine($"\nSum: ${expenses.Sum()}");
                             break;
 
                         case 3:
                             
-                            Console.WriteLine("");
+                            Console.WriteLine($"\nAverage: {expenses.Sum() / 2}");
                             break;
                     }
 
@@ -45,7 +44,7 @@
             }
             catch (FormatException)
             {
-                Console.WriteLine("Invalid input.");
+                Console.WriteLine("\nInvalid input.");
             }
         }
     }
